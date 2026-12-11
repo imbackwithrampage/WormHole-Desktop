@@ -5,7 +5,7 @@
 //! User-installed HTTP music sources are handled by the remote module.
 //!
 //! The files are listed in Library > Downloaded, as songs with the id `local:<hash of
-//! the path>`; `downloads::open` plays them from the file. Rustle never moves, edits or
+//! the path>`; `downloads::open` plays them from the file. WormHole never moves, edits or
 //! deletes them.
 
 use std::path::{Path, PathBuf};
@@ -61,7 +61,7 @@ pub struct Addon {
 
 const KIND: &str = "lossless-folder";
 
-const README: &str = "Rustle folder add-ons\r\n\r\nEach folder add-on is one .json file in this folder. Switch it on in Settings > Playback > Add-ons, then press Reload after changing files.\r\n\r\nCopy example.json.sample to something.json and edit its folder path.\r\nTo install an HTTP music addon, use Add by URL in the same settings section.\r\n";
+const README: &str = "WormHole folder add-ons\r\n\r\nEach folder add-on is one .json file in this folder. Switch it on in Settings > Playback > Add-ons, then press Reload after changing files.\r\n\r\nCopy example.json.sample to something.json and edit its folder path.\r\nTo install an HTTP music addon, use Add by URL in the same settings section.\r\n";
 const EXAMPLE: &str = "{\r\n  \"name\": \"My FLAC library\",\r\n  \"description\": \"Albums I ripped from my own CDs\",\r\n  \"type\": \"lossless-folder\",\r\n  \"folders\": [\"C:\\\\Users\\\\you\\\\Music\\\\FLAC\"]\r\n}\r\n";
 
 struct State {
@@ -458,7 +458,7 @@ mod manifest_tests {
 
     #[test]
     fn an_add_on_file_is_read_and_a_bad_one_says_why() {
-        let dir = std::env::temp_dir().join(format!("rustle-addons-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wormhole-addons-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("mine.json"), "\u{feff}{\"name\":\"Mine\",\"type\":\"lossless-folder\",\"folders\":[\"music\"]}").unwrap();
         std::fs::write(dir.join("other.json"), "{\"name\":\"Other\",\"type\":\"web\"}").unwrap();
@@ -476,12 +476,12 @@ mod manifest_tests {
 
 #[cfg(test)]
 mod format_tests {
-    /// Run with `RUSTLE_QA_MEDIA=<folder>`: every file there is listed and decodes through
+    /// Run with `WORMHOLE_QA_MEDIA=<folder>`: every file there is listed and decodes through
     /// the player's own decoder.
     #[test]
     #[ignore]
     fn every_local_format_is_listed_and_decodes() {
-        let dir = std::env::var("RUSTLE_QA_MEDIA").expect("RUSTLE_QA_MEDIA");
+        let dir = std::env::var("WORMHOLE_QA_MEDIA").expect("WORMHOLE_QA_MEDIA");
         let mut found = Vec::new();
         super::walk(std::path::Path::new(&dir), 0, &mut found);
         let files = std::fs::read_dir(&dir).unwrap().count();

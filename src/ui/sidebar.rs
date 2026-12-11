@@ -304,7 +304,7 @@ pub(super) fn show(app: &mut App, ui: &mut Ui) {
         egui::Image::from_bytes(format!("bytes://appicon/{}.png", v.id), v.png(64)).corner_radius(egui::CornerRadius::same(6)).paint_at(ui, icon);
         let room = head.right() - if own_button { 40.0 } else { 4.0 } - (icon.right() + 8.0);
         if room >= 36.0 {
-            text_at(ui, pos2(icon.right() + 8.0, head.center().y - 10.0), "Rustle", theme::bold(16.0), theme::text(), room);
+            text_at(ui, pos2(icon.right() + 8.0, head.center().y - 10.0), "WormHole", theme::bold(16.0), theme::text(), room);
         }
     }
     if own_button {

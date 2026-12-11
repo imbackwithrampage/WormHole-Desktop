@@ -233,7 +233,7 @@ mod os {
                 }
                 if keep == Keep::Display {
                     let screensaver = bus.with_proxy(SCREENSAVER, "/org/freedesktop/ScreenSaver", TIMEOUT);
-                    match screensaver.method_call(SCREENSAVER, "Inhibit", ("Rustle", REASON)) {
+                    match screensaver.method_call(SCREENSAVER, "Inhibit", ("WormHole", REASON)) {
                         Ok((cookie,)) => self.screensaver = Some(cookie),
                         Err(e) => log::debug!("keep awake: no screensaver: {e}"),
                     }
@@ -241,7 +241,7 @@ mod os {
             }
             let logind = Connection::new_system().and_then(|c| {
                 c.with_proxy("org.freedesktop.login1", "/org/freedesktop/login1", TIMEOUT)
-                    .method_call("org.freedesktop.login1.Manager", "Inhibit", ("idle", "Rustle", REASON, "block"))
+                    .method_call("org.freedesktop.login1.Manager", "Inhibit", ("idle", "WormHole", REASON, "block"))
                     .map(|(fd,)| fd)
             });
             match logind {

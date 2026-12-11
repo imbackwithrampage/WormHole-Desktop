@@ -1,12 +1,12 @@
 [package]
-name = "rustle"
+name = "wormhole"
 version = "0.1.0"
 edition = "2024"
 license = "GPL-3.0-only"
-description = "Rustle, a native music player for YouTube Music"
+description = "WormHole, a native music player for YouTube Music"
 
 [[bin]]
-name = "rustle"
+name = "wormhole"
 path = "src/main.rs"
 
 [dependencies]
@@ -199,19 +199,19 @@ tokio = { version = "1.53.2", features = ["test-util"] }
 [build-dependencies]
 winresource = "0.1.31"
 
-# egui's text layout with one change for right-to-left text (#141): see the rustle notes
+# egui's text layout with one change for right-to-left text (#141): see the wormhole notes
 # in vendor/epaint/src/text/text_layout.rs.
 # souvlaki with its Linux media controls sending changes as they happen, not one a
-# second (#144): see the rustle notes in vendor/souvlaki/src/platform/mpris/dbus/controls.rs.
+# second (#144): see the wormhole notes in vendor/souvlaki/src/platform/mpris/dbus/controls.rs.
 # winit with X11 windows taking a scale that changes after they open (#208) and Windows
 # throttling move repaints (~30 fps) and skipping duplicate resize paints in the size/move
 # loop so dragging and resizing run at the monitor's refresh rate without freezing video:
-# see the rustle notes in vendor/winit/src/platform_impl/linux/x11/window.rs and
+# see the wormhole notes in vendor/winit/src/platform_impl/linux/x11/window.rs and
 # vendor/winit/src/platform_impl/windows/event_loop.rs.
 # The X11 backend also requests saved window positions explicitly on KWin so the
 # full window's size doesn't constrain where the mini player can go.
 # It also hears the X11 settings that come after it connects, and takes the cursor size
-# from them (#326): see the rustle notes in vendor/winit/src/platform_impl/linux/x11/xdisplay.rs.
+# from them (#326): see the wormhole notes in vendor/winit/src/platform_impl/linux/x11/xdisplay.rs.
 [patch.crates-io]
 epaint = { path = "vendor/epaint" }
 souvlaki = { path = "vendor/souvlaki" }
@@ -227,6 +227,6 @@ incremental = true
 
 # The app itself is compiled lightly here, for test builds that finish sooner; what it
 # depends on (drawing, decoding) stays fully optimized.
-[profile.quick.package.rustle]
+[profile.quick.package.wormhole]
 opt-level = 1
 codegen-units = 256

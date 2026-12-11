@@ -147,11 +147,11 @@ impl Icon {
     }
 }
 
-/// "Rustle", with the song under it. Windows cuts a tooltip off at 127 characters
+/// "WormHole", with the song under it. Windows cuts a tooltip off at 127 characters
 /// (UTF-16 ones), so a long one ends in "…" there instead.
 fn tooltip(song: Option<&str>) -> String {
-    let Some(song) = song else { return "Rustle".to_owned() };
-    cut(&format!("Rustle\n{song}"), 127, |g| g.encode_utf16().count())
+    let Some(song) = song else { return "WormHole".to_owned() };
+    cut(&format!("WormHole\n{song}"), 127, |g| g.encode_utf16().count())
 }
 
 /// The song line at the top of the menu. The menu is as wide as its widest item, so a
@@ -210,7 +210,7 @@ fn build(png: image::RgbaImage) -> anyhow::Result<Icon> {
     #[allow(unused_mut)]
     let mut builder = TrayIconBuilder::new()
         .with_icon(tray_icon::Icon::from_rgba(png.into_raw(), w, h)?)
-        .with_tooltip("Rustle")
+        .with_tooltip("WormHole")
         .with_menu(Box::new(menu))
         .with_menu_on_left_click(false);
     #[cfg(target_os = "linux")]
@@ -375,8 +375,8 @@ mod tests {
     #[cfg(target_os = "linux")]
     #[test]
     fn a_flatpak_keeps_its_icon_in_its_own_runtime_folder() {
-        let dir = flatpak_icon_dir(Some("/run/user/1000".into()), Some("app.rustle.rustle".into()));
-        assert_eq!(dir.as_deref(), Some(std::path::Path::new("/run/user/1000/app/app.rustle.rustle/tray-icon")));
+        let dir = flatpak_icon_dir(Some("/run/user/1000".into()), Some("app.wormhole.wormhole".into()));
+        assert_eq!(dir.as_deref(), Some(std::path::Path::new("/run/user/1000/app/app.wormhole.wormhole/tray-icon")));
         // Without either, the library's own default.
         assert!(flatpak_icon_dir(None, Some("x".into())).is_none());
         assert!(flatpak_icon_dir(Some("/run/user/1000".into()), Some("".into())).is_none());
@@ -384,15 +384,15 @@ mod tests {
 
     #[test]
     fn tooltip_fits_windows() {
-        assert_eq!(tooltip(None), "Rustle");
-        assert_eq!(tooltip(Some("Song — Artist")), "Rustle\nSong — Artist");
+        assert_eq!(tooltip(None), "WormHole");
+        assert_eq!(tooltip(Some("Song — Artist")), "WormHole\nSong — Artist");
         // Just fits: left as it is.
         let fits = "a".repeat(127 - 9);
-        assert_eq!(tooltip(Some(&fits)), format!("Rustle\n{fits}"));
-        assert_eq!(tooltip(Some(&"a".repeat(200))), format!("Rustle\n{}…", "a".repeat(119)));
+        assert_eq!(tooltip(Some(&fits)), format!("WormHole\n{fits}"));
+        assert_eq!(tooltip(Some(&"a".repeat(200))), format!("WormHole\n{}…", "a".repeat(117)));
         // Cut between characters, never inside one (an emoji is two UTF-16 ones).
         let emoji = tooltip(Some(&"😀".repeat(100)));
-        assert_eq!(emoji, format!("Rustle\n{}…", "😀".repeat(59)));
+        assert_eq!(emoji, format!("WormHole\n{}…", "😀".repeat(58)));
         assert!(emoji.encode_utf16().count() <= 127);
     }
 

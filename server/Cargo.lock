@@ -728,7 +728,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "rustle-jam"
+name = "wormhole-jam"
 version = "0.1.0"
 dependencies = [
  "serde",

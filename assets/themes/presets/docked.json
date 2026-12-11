@@ -1,9 +1,9 @@
 {
   "id": "docked",
-  "name": "Rustle Black",
-  "creators": ["Rustle", "ankit008-mishra"],
-  "blurb": "The same Liquid Glass layout as Rustle, over black pages.",
-  "source": "Rustle",
+  "name": "WormHole Black",
+  "creators": ["WormHole", "ankit008-mishra"],
+  "blurb": "The same Liquid Glass layout as WormHole, over black pages.",
+  "source": "WormHole",
   "accent": "#fa2d48",
   "background": {
     "mode": "solid",

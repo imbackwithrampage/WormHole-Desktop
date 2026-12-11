@@ -2,7 +2,7 @@
 //! page in the WebView2 Windows already has. Once the flow lands on the service's site
 //! signed in, its session cookies go to the app and the window closes.
 //!
-//! The window runs in a child process (`rustle --login <dir>`), so everything the web
+//! The window runs in a child process (`wormhole --login <dir>`), so everything the web
 //! view took goes back to Windows when it ends, and the app itself never loads it.
 
 use std::cell::RefCell;
@@ -155,7 +155,7 @@ fn run(site: Site, profile_dir: &Path) -> Result<Option<String>, Box<dyn std::er
         let _ = SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
         CoInitializeEx(None, COINIT_APARTMENTTHREADED).ok()?;
         let instance = GetModuleHandleW(None)?;
-        let class = w!("RustleSignIn");
+        let class = w!("WormHoleSignIn");
         RegisterClassW(&WNDCLASSW { lpfnWndProc: Some(procedure), hInstance: instance.into(), lpszClassName: class, hCursor: LoadCursorW(None, IDC_ARROW)?, ..Default::default() });
         let scale = GetDpiForSystem() as i32;
         let (w, h) = (500 * scale / 96, 720 * scale / 96);

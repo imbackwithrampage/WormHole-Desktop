@@ -1,4 +1,4 @@
-//! Jam deep links: `rustle://jam/CODE`.
+//! Jam deep links: `wormhole://jam/CODE`.
 //!
 //! Clicking a link launches a new process with the URL as its argument. If another
 //! instance is already running, the new one hands the code over a named pipe (a Unix
@@ -20,12 +20,12 @@ const SHOW_MSG: &str = "show";
 const RELAUNCH_FLAG: &str = "--relaunch";
 
 /// The room code in a launch argument, if it is a jam link:
-/// `rustle://jam/CODE[/]` (any case), or with `?c=CODE`.
+/// `wormhole://jam/CODE[/]` (any case), or with `?c=CODE`.
 pub fn parse(arg: &str) -> Option<String> {
     let arg = arg.trim().trim_matches('"');
     let (scheme, rest) = arg.split_once("://")?;
     let rest = rest.split('#').next().unwrap_or("");
-    if scheme.eq_ignore_ascii_case("rustle") {
+    if scheme.eq_ignore_ascii_case("wormhole") {
         // `jam/CODE`, `jam/CODE/`, or `jam/?c=CODE`.
         let (path, query) = rest.split_once('?').unwrap_or((rest, ""));
         let path = path.trim_end_matches('/');
@@ -95,7 +95,7 @@ fn pipe_name() -> String {
         .chars()
         .map(|c| if c.is_ascii_alphanumeric() || c == '-' || c == '_' { c } else { '_' })
         .collect();
-    format!(r"\\.\pipe\rustle-jam-{user}{}", profile_suffix())
+    format!(r"\\.\pipe\wormhole-jam-{user}{}", profile_suffix())
 }
 
 /// Empty, or `-HASH` of a dev profile's `YTM_DATA_DIR`.
@@ -119,7 +119,7 @@ fn profile_suffix() -> String {
 fn runtime_dir(xdg: Option<std::ffi::OsString>, tmp: &std::path::Path, uid: u32) -> std::path::PathBuf {
     match xdg.map(std::path::PathBuf::from) {
         Some(dir) if dir.has_root() => dir,
-        _ => tmp.join(format!("rustle-{uid}")),
+        _ => tmp.join(format!("wormhole-{uid}")),
     }
 }
 
@@ -178,7 +178,7 @@ mod unix {
 
     /// The socket and its lock file in `dir`.
     pub(super) fn paths(dir: &Path) -> (PathBuf, PathBuf) {
-        let name = format!("rustle-jam{}", super::profile_suffix());
+        let name = format!("wormhole-jam{}", super::profile_suffix());
         (dir.join(format!("{name}.sock")), dir.join(format!("{name}.lock")))
     }
 
@@ -393,16 +393,16 @@ mod win {
         }
     }
 
-    /// Register the `rustle:` URL protocol for this user, pointing at this exe.
+    /// Register the `wormhole:` URL protocol for this user, pointing at this exe.
     /// Call only from an installed copy, so dev builds don't take the protocol over.
     pub fn register_protocol() {
         match std::env::current_exe() {
             Ok(exe) => {
-                if let Err(e) = register_at(HKEY_CURRENT_USER, r"Software\Classes\rustle", &exe.to_string_lossy()) {
-                    log::warn!("registering the rustle: protocol: {e}");
+                if let Err(e) = register_at(HKEY_CURRENT_USER, r"Software\Classes\wormhole", &exe.to_string_lossy()) {
+                    log::warn!("registering the wormhole: protocol: {e}");
                 }
             }
-            Err(e) => log::warn!("registering the rustle: protocol: {e}"),
+            Err(e) => log::warn!("registering the wormhole: protocol: {e}"),
         }
     }
 
@@ -423,7 +423,7 @@ mod win {
             }
             .ok()
         };
-        set("", "", "URL:Rustle Protocol")?;
+        set("", "", "URL:WormHole Protocol")?;
         set("", "URL Protocol", "")?;
         set("DefaultIcon", "", &format!("\"{exe}\",0"))?;
         set(r"shell\open\command", "", &format!("\"{exe}\" \"%1\""))
@@ -436,11 +436,11 @@ mod tests {
 
     #[test]
     fn app_protocol() {
-        assert_eq!(parse("rustle://jam/ABC234").as_deref(), Some("ABC234"));
-        assert_eq!(parse("rustle://jam/abc234/").as_deref(), Some("ABC234"));
-        assert_eq!(parse("RUSTLE://JAM/aBc234").as_deref(), Some("ABC234"));
-        assert_eq!(parse("\"rustle://jam/ABC234\"").as_deref(), Some("ABC234"));
-        assert_eq!(parse("rustle://jam/?c=xyz789").as_deref(), Some("XYZ789"));
+        assert_eq!(parse("wormhole://jam/ABC234").as_deref(), Some("ABC234"));
+        assert_eq!(parse("wormhole://jam/abc234/").as_deref(), Some("ABC234"));
+        assert_eq!(parse("WORMHOLE://JAM/aBc234").as_deref(), Some("ABC234"));
+        assert_eq!(parse("\"wormhole://jam/ABC234\"").as_deref(), Some("ABC234"));
+        assert_eq!(parse("wormhole://jam/?c=xyz789").as_deref(), Some("XYZ789"));
     }
 
 
@@ -450,12 +450,12 @@ mod tests {
             "",
             "%1",
             "ABC234",
-            "rustle://jam/",
-            "rustle://jam/ABC23",      // too short
-            "rustle://jam/ABC2345",    // too long
-            "rustle://jam/ABC0I1",     // 0, I, 1 are not in the alphabet
-            "rustle://jam/ABC234/xyz", // extra path
-            "rustle://room/ABC234",
+            "wormhole://jam/",
+            "wormhole://jam/ABC23",      // too short
+            "wormhole://jam/ABC2345",    // too long
+            "wormhole://jam/ABC0I1",     // 0, I, 1 are not in the alphabet
+            "wormhole://jam/ABC234/xyz", // extra path
+            "wormhole://room/ABC234",
             "--login",
         ] {
             assert_eq!(parse(bad), None, "{bad}");
@@ -476,7 +476,7 @@ mod tests {
         assert_eq!(runtime_dir(Some("/run/user/1000".into()), tmp, 1000), std::path::Path::new("/run/user/1000"));
         // Unset, empty or relative: our own directory in the temp dir, never the working one.
         for xdg in [None, Some("".into()), Some("run".into())] {
-            assert_eq!(runtime_dir(xdg, tmp, 1000), std::path::Path::new("/tmp/rustle-1000"));
+            assert_eq!(runtime_dir(xdg, tmp, 1000), std::path::Path::new("/tmp/wormhole-1000"));
         }
     }
 
@@ -485,7 +485,7 @@ mod tests {
     fn single_instance_socket() {
         use std::os::unix::fs::PermissionsExt;
         use std::os::unix::net::{UnixListener, UnixStream};
-        let dir = std::env::temp_dir().join(format!("rustle-deeplink-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wormhole-deeplink-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir(&dir).unwrap();
         let uid = unsafe { libc::getuid() };
@@ -526,8 +526,8 @@ mod tests {
     fn register_under_scratch_key() {
         use windows::Win32::System::Registry::{HKEY_CURRENT_USER, RRF_RT_REG_SZ, RegDeleteTreeW, RegGetValueW};
         use windows::core::HSTRING;
-        let key = format!(r"Software\rustle-deeplink-test-{}", std::process::id());
-        win::register_at(HKEY_CURRENT_USER, &key, r"C:\x\rustle.exe").unwrap();
+        let key = format!(r"Software\wormhole-deeplink-test-{}", std::process::id());
+        win::register_at(HKEY_CURRENT_USER, &key, r"C:\x\wormhole.exe").unwrap();
         let read = |sub: &str, name: &str| -> String {
             let mut buf = [0u16; 256];
             let mut len = (buf.len() * 2) as u32;
@@ -551,9 +551,9 @@ mod tests {
             let _ = RegDeleteTreeW(HKEY_CURRENT_USER, &HSTRING::from(key.as_str()));
             let _ = windows::Win32::System::Registry::RegDeleteKeyW(HKEY_CURRENT_USER, &HSTRING::from(key.as_str()));
         }
-        assert_eq!(results.0, "URL:Rustle Protocol");
+        assert_eq!(results.0, "URL:WormHole Protocol");
         assert_eq!(results.1, "");
-        assert_eq!(results.2, r#""C:\x\rustle.exe",0"#);
-        assert_eq!(results.3, r#""C:\x\rustle.exe" "%1""#);
+        assert_eq!(results.2, r#""C:\x\wormhole.exe",0"#);
+        assert_eq!(results.3, r#""C:\x\wormhole.exe" "%1""#);
     }
 }

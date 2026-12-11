@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Rustle. The first release is 0.1.0; the entries below are the work
+All notable changes to WormHole. The first release is 0.1.0; the entries below are the work
 that went into it, newest first.
 
 ## 0.1.0 - December 2026
@@ -61,11 +61,11 @@ that went into it, newest first.
 **Changed**
 - One macOS Music style look, with an optional docked sidebar layout.
 - A wider Settings page.
-- Memory is handed back to Windows while Rustle is idle.
+- Memory is handed back to Windows while WormHole is idle.
 
 ### 1 December
 
 **Added**
-- First Rustle build, a modified version of
+- First WormHole build, a modified version of
   [ytm-rs](https://github.com/grapedjuice/ytm-rs) 0.4.0 by grapedjuice and contributors,
   with its own name, icon, welcome screen and installer.

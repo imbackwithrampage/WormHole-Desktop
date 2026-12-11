@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build the Arch package inside archlinux:latest, with the checkout mounted at /src:
-# the app in /usr/lib/rustle, a `rustle` command, and a menu entry with its icon. Beside
+# the app in /usr/lib/wormhole, a `wormhole` command, and a menu entry with its icon. Beside
 # the app goes pacman.txt, which has it tell you when a new version is out instead of
 # updating itself (pacman owns the files). A new package installs over the old one.
 #
@@ -39,37 +39,37 @@ runuser -u builder -- cargo build --release --locked
 
 mkdir -p _archpkg out
 cat > _archpkg/PKGBUILD <<'PKGBUILD'
-pkgname=rustle
+pkgname=wormhole
 pkgver=0.0.0
 pkgrel=1
 pkgdesc='Native YouTube Music client'
 arch=('x86_64')
-url='https://rustle.invalid'
+url='https://wormhole.invalid'
 license=('GPL-3.0-only')
 # The libraries it links. The tray's appindicator is loaded at run time.
 # libssl.so and libcrypto.so: makepkg turns them into the major version the app was
 # linked against here (libssl.so=4-64), so pacman refuses the package on a system with
 # an older OpenSSL instead of installing one that can't start (#331).
-# desktop-file-utils builds the MIME cache that `rustle://` links are found through.
+# desktop-file-utils builds the MIME cache that `wormhole://` links are found through.
 depends=('alsa-lib' 'gtk3' 'webkit2gtk-4.1' 'libayatana-appindicator' 'dbus' 'openssl' 'libssl.so' 'libcrypto.so' 'desktop-file-utils')
 optdepends=('libpulse: Recognize song, through its parec')
 options=('!debug')
 
 package() {
-  install -Dm755 /src/target/release/rustle \
-    "$pkgdir/usr/lib/rustle/rustle"
-  echo "Installed from the Arch package. This file has rustle tell you about new versions instead of updating itself." \
-    > "$pkgdir/usr/lib/rustle/pacman.txt"
-  chmod 644 "$pkgdir/usr/lib/rustle/pacman.txt"
+  install -Dm755 /src/target/release/wormhole \
+    "$pkgdir/usr/lib/wormhole/wormhole"
+  echo "Installed from the Arch package. This file has wormhole tell you about new versions instead of updating itself." \
+    > "$pkgdir/usr/lib/wormhole/pacman.txt"
+  chmod 644 "$pkgdir/usr/lib/wormhole/pacman.txt"
   install -d "$pkgdir/usr/bin"
-  ln -s ../lib/rustle/rustle "$pkgdir/usr/bin/rustle"
+  ln -s ../lib/wormhole/wormhole "$pkgdir/usr/bin/wormhole"
 
-  install -Dm644 /src/linux/rustle.desktop \
-    "$pkgdir/usr/share/applications/rustle.desktop"
+  install -Dm644 /src/linux/wormhole.desktop \
+    "$pkgdir/usr/share/applications/wormhole.desktop"
   install -Dm644 /src/assets/icon/icon.png \
-    "$pkgdir/usr/share/icons/hicolor/256x256/apps/rustle.png"
+    "$pkgdir/usr/share/icons/hicolor/256x256/apps/wormhole.png"
   install -Dm644 /src/LICENSE \
-    "$pkgdir/usr/share/licenses/rustle/LICENSE"
+    "$pkgdir/usr/share/licenses/wormhole/LICENSE"
 }
 PKGBUILD
 
@@ -79,7 +79,7 @@ chown -R builder:builder _archpkg
 runuser -u builder -- bash -c \
   'cd /src/_archpkg && makepkg --force --noconfirm --nodeps'
 
-pkg="rustle-$pkg_version-1-x86_64.pkg.tar.zst"
-built="rustle-${epoch:+$epoch:}$pkg_version-1-x86_64.pkg.tar.zst"
+pkg="wormhole-$pkg_version-1-x86_64.pkg.tar.zst"
+built="wormhole-${epoch:+$epoch:}$pkg_version-1-x86_64.pkg.tar.zst"
 cp "_archpkg/$built" "out/$pkg"
 ls -lh "out/$pkg"

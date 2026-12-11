@@ -3157,8 +3157,8 @@ static BACKUP_PICK: std::sync::Mutex<Option<(bool, std::path::PathBuf)>> = std::
 fn pick_backup(ctx: &egui::Context, saving: bool) {
     let ctx = ctx.clone();
     std::thread::spawn(move || {
-        let dialog = rfd::FileDialog::new().add_filter("Rustle settings", &["json"]);
-        let path = if saving { dialog.set_file_name("rustle-settings.json").save_file() } else { dialog.pick_file() };
+        let dialog = rfd::FileDialog::new().add_filter("WormHole settings", &["json"]);
+        let path = if saving { dialog.set_file_name("wormhole-settings.json").save_file() } else { dialog.pick_file() };
         if let Some(path) = path {
             *BACKUP_PICK.lock().unwrap_or_else(|e| e.into_inner()) = Some((saving, path));
             ctx.request_repaint();
@@ -4238,7 +4238,7 @@ fn settings_shortcuts(ui: &mut Ui) {
 /// Settings › About.
 fn settings_about(ui: &mut Ui) {
     settings_section(ui, tr!("settings-about"), None, None, |ui| {
-        setting_row(ui, &format!("Rustle {}", crate::update::build_version()), Some(tr!("settings-about-tagline")), |_| {});
+        setting_row(ui, &format!("WormHole {}", crate::update::build_version()), Some(tr!("settings-about-tagline")), |_| {});
         for (title, desc) in [
             (tr!("settings-lyrics"), tr!("settings-about-lyrics-sources")),
             (tr!("settings-background"), tr!("settings-about-background-credit")),
@@ -4255,7 +4255,7 @@ fn settings_sign_off(app: &mut App, ui: &mut Ui) {
     ui.add_space(40.0);
     let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 72.0), Sense::hover());
     icon_at(ui, crate::appicon::get(app.app_icon), Rect::from_center_size(pos2(rect.center().x, rect.top() + 22.0), vec2(44.0, 44.0)));
-    ui.painter().text(pos2(rect.center().x, rect.top() + 58.0), Align2::CENTER_CENTER, "Rustle", theme::bold(17.0), theme::text());
+    ui.painter().text(pos2(rect.center().x, rect.top() + 58.0), Align2::CENTER_CENTER, "WormHole", theme::bold(17.0), theme::text());
 }
 
 /// Settings › Network: the stream fallback, proxy, and connection test.

@@ -31,7 +31,7 @@ pub const CODE_LEN: usize = 6;
 
 /// Link that opens the app and joins the room.
 pub fn share_link(code: &str) -> String {
-    format!("rustle://jam/{code}")
+    format!("wormhole://jam/{code}")
 }
 
 /// A fresh random room code.

@@ -1,7 +1,7 @@
-; The single Windows installer: a compressed wrapper around Rustle's own installer.
+; The single Windows installer: a compressed wrapper around WormHole's own installer.
 ;
 ; Inno Setup is used only for its LZMA2 compression and self-extraction. It shows no
-; window of its own: it unpacks rustle.exe to a temporary folder, runs it as the
+; window of its own: it unpacks wormhole.exe to a temporary folder, runs it as the
 ; installer (src\setup.rs, the macOS style window), waits, and exits.
 ; /SILENT or /VERYSILENT installs without any window.
 ;
@@ -15,7 +15,7 @@
 #endif
 
 [Setup]
-AppName=Rustle
+AppName=WormHole
 AppVersion={#AppVersion}
 ; Nothing is installed or registered by this wrapper itself.
 CreateAppDir=no
@@ -25,16 +25,16 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 OutputDir=..\dist
-OutputBaseFilename=Rustle-Setup-{#AppVersion}
+OutputBaseFilename=WormHole-Setup-{#AppVersion}
 Compression=lzma2/ultra64
 SolidCompression=yes
 SetupIconFile=..\assets\icon\icon.ico
 VersionInfoVersion={#AppVersion}
-VersionInfoDescription=Rustle installer
-VersionInfoProductName=Rustle
+VersionInfoDescription=WormHole installer
+VersionInfoProductName=WormHole
 
 [Files]
-Source: "{#BinDir}\rustle.exe"; Flags: dontcopy
+Source: "{#BinDir}\wormhole.exe"; Flags: dontcopy
 
 [Code]
 function InitializeSetup(): Boolean;
@@ -42,12 +42,12 @@ var
   Params: String;
   Code: Integer;
 begin
-  ExtractTemporaryFile('rustle.exe');
+  ExtractTemporaryFile('wormhole.exe');
   Params := '--setup';
   if WizardSilent() then
     Params := Params + ' --silent';
-  if not Exec(ExpandConstant('{tmp}\rustle.exe'), Params, '', SW_SHOWNORMAL, ewWaitUntilTerminated, Code) then
-    MsgBox('Rustle''s installer could not start: ' + SysErrorMessage(Code), mbCriticalError, MB_OK);
+  if not Exec(ExpandConstant('{tmp}\wormhole.exe'), Params, '', SW_SHOWNORMAL, ewWaitUntilTerminated, Code) then
+    MsgBox('WormHole''s installer could not start: ' + SysErrorMessage(Code), mbCriticalError, MB_OK);
   { The work is done; Inno's own wizard never appears. }
   Result := False;
 end;

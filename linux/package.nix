@@ -32,7 +32,7 @@ let
   inherit (stdenv.hostPlatform) isx86_64;
 in
 rustPlatform.buildRustPackage {
-  pname = "rustle";
+  pname = "wormhole";
   inherit version;
   src = ./..;
   cargoLock.lockFile = ../Cargo.lock;
@@ -88,16 +88,16 @@ rustPlatform.buildRustPackage {
   '';
 
   postInstall = ''
-    install -Dm644 linux/rustle.desktop $out/share/applications/rustle.desktop
-    install -Dm644 assets/icon/icon.png $out/share/icons/hicolor/256x256/apps/rustle.png
-    install -Dm644 LICENSE $out/share/licenses/rustle/LICENSE
+    install -Dm644 linux/wormhole.desktop $out/share/applications/wormhole.desktop
+    install -Dm644 assets/icon/icon.png $out/share/icons/hicolor/256x256/apps/wormhole.png
+    install -Dm644 LICENSE $out/share/licenses/wormhole/LICENSE
   '';
 
   meta = {
     description = "Native YouTube Music client";
-    homepage = "https://rustle.invalid";
+    homepage = "https://wormhole.invalid";
     license = lib.licenses.gpl3Only;
-    mainProgram = "rustle";
+    mainProgram = "wormhole";
     platforms = lib.platforms.linux;
   };
 }

@@ -1,9 +1,9 @@
 {
   "id": "apple",
-  "name": "Rustle",
-  "creators": ["Rustle", "ankit008-mishra"],
+  "name": "WormHole",
+  "creators": ["WormHole", "ankit008-mishra"],
   "blurb": "The app's own look: an Apple Music style library with a red accent, a translucent sidebar and a floating glass player bar.",
-  "source": "Rustle",
+  "source": "WormHole",
   "accent": "#fa2d48",
   "background": {
     "mode": "kawarp",

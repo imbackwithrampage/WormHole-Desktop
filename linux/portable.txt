@@ -1,6 +1,6 @@
-This is the portable rustle. While this file sits next to the rustle binary, the app
+This is the portable wormhole. While this file sits next to the wormhole binary, the app
 keeps its settings and caches in the "data" folder here, and updates itself in this
 folder. Sign-ins are kept in your keyring (or, without one, in the data folder).
 
-Delete this file to use the normal location (~/.local/share/rustle) instead, or run
-./install.sh from the regular download to install rustle for your user.
+Delete this file to use the normal location (~/.local/share/wormhole) instead, or run
+./install.sh from the regular download to install wormhole for your user.

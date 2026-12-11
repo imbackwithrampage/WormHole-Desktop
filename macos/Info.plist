@@ -7,11 +7,11 @@
 	<key>CFBundleDisplayName</key>
 	<string>YT Music</string>
 	<key>CFBundleExecutable</key>
-	<string>rustle</string>
+	<string>wormhole</string>
 	<key>CFBundleIconFile</key>
-	<string>rustle</string>
+	<string>wormhole</string>
 	<key>CFBundleIdentifier</key>
-	<string>app.rustle.rustle</string>
+	<string>app.wormhole.wormhole</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>

@@ -1,4 +1,4 @@
-﻿//! The lyrics card: a few lines of the song's lyrics on a coloured card with its title and
+//! The lyrics card: a few lines of the song's lyrics on a coloured card with its title and
 //! artist, saved as a picture or copied, to share. Opened from the lyrics options menu. The
 //! card is drawn like everything else and cut out of a screenshot of the window, so it
 //! looks the same on the screen and in the file.
@@ -177,7 +177,7 @@ fn draw(ui: &mut Ui, rect: Rect, card: &Card, accent: Color32) {
     let bottom_y = rect.bottom() - pad;
     ui.painter().galley(pos2(rect.left() + pad, bottom_y - artist.size().y), artist.clone(), dim);
     ui.painter().galley(pos2(rect.left() + pad, bottom_y - artist.size().y - 4.0 - title.size().y), title, ink);
-    ui.painter().text(pos2(rect.right() - pad, rect.top() + 18.0), Align2::RIGHT_TOP, "Rustle", theme::semibold(12.0), dim);
+    ui.painter().text(pos2(rect.right() - pad, rect.top() + 18.0), Align2::RIGHT_TOP, "WormHole", theme::semibold(12.0), dim);
 }
 
 /// Saves the card to Pictures, from a screenshot of the window cut down to it.
@@ -185,7 +185,7 @@ fn save(ctx: &Context, rect: Rect, card: &Card) {
     let ppp = ctx.pixels_per_point();
     let said = card.said.clone();
     let name: String = card.track.title.chars().map(|c| if c.is_alphanumeric() || c == ' ' { c } else { '_' }).collect();
-    let dir = std::env::var_os("USERPROFILE").map(std::path::PathBuf::from).unwrap_or_default().join("Pictures").join("Rustle lyric cards");
+    let dir = std::env::var_os("USERPROFILE").map(std::path::PathBuf::from).unwrap_or_default().join("Pictures").join("WormHole lyric cards");
     ctx.request_screenshot(move |img| {
         let cut = img.region(&rect, Some(ppp));
         let [w, h] = cut.size;

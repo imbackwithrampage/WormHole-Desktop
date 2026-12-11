@@ -16,13 +16,13 @@
     in
     {
       packages = forAllSystems (system: {
-        rustle = (pkgs system).callPackage ./linux/package.nix { };
-        default = self.packages.${system}.rustle;
+        wormhole = (pkgs system).callPackage ./linux/package.nix { };
+        default = self.packages.${system}.wormhole;
       });
       apps = forAllSystems (system: {
         default = {
           type = "app";
-          program = "${self.packages.${system}.default}/bin/rustle";
+          program = "${self.packages.${system}.default}/bin/wormhole";
         };
       });
       devShells = forAllSystems (system: {

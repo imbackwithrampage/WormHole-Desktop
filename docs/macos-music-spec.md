@@ -1,6 +1,6 @@
-# Rustle: macOS Music layout spec
+# WormHole: macOS Music layout spec
 
-What is known about Apple's Music app on the Mac, where it comes from, and what Rustle
+What is known about Apple's Music app on the Mac, where it comes from, and what WormHole
 does with it. "Stated" means a source says it in words. "Approximated" means I have no
 source that gives the number and picked a value; those are marked and can be corrected
 from screenshots.
@@ -84,7 +84,7 @@ Type, colour, shape (HIG; some from a summarised extract, to be checked live)
   over media; no glass on glass (WWDC25 219, HIG: materials).
 - Sliders: narrow lozenge thumb; filled track up to the thumb (HIG: sliders).
 
-## What Rustle does (decisions)
+## What WormHole does (decisions)
 
 Stated by sources, built as stated:
 1. Sidebar on the left: Listen Now, Browse, then Library (Recently Added, Artists, Albums,
@@ -95,7 +95,7 @@ Stated by sources, built as stated:
    transition button (Crossfade / AutoMix), History above.
 4. Lyrics beside the player; Full Screen Player with lyrics at the right.
 5. MiniPlayer as described; the shortcuts above.
-6. Windows caption buttons, Rustle's name, real YouTube Music content, no Apple marks.
+6. Windows caption buttons, WormHole's name, real YouTube Music content, no Apple marks.
 
 Approximated (no source gives the number):
 - Sidebar width 240 px, row height 36, corner radius 10, floating inset 8.
@@ -103,7 +103,7 @@ Approximated (no source gives the number):
 - Page title 34 bold; shelf title 20 bold; row text 13.5.
 - Glass blur and tint strengths, hover and selected fills, animation timings (150 to 350 ms
   with a spring-style ease).
-- Radio is left out: Rustle has no radio service, and nothing is shown that does nothing.
+- Radio is left out: WormHole has no radio service, and nothing is shown that does nothing.
 
 Not verifiable here: how Apple draws the bar's inner layout (which controls sit left,
 centre and right) in Tahoe, the sidebar's exact look in Music, the Full Screen Player's

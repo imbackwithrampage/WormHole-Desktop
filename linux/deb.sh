@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build the .deb: the app in /usr/lib/rustle, a `rustle` command, and a menu entry with
+# Build the .deb: the app in /usr/lib/wormhole, a `wormhole` command, and a menu entry with
 # its icon. Beside the app goes deb.txt, which has it tell you when a new version is out
 # instead of updating itself (apt owns the files). A new .deb installs over the old one.
 #
@@ -33,42 +33,42 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 pkg=$work/pkg
 
-install -Dm755 "$bin" "$pkg/usr/lib/rustle/rustle"
-echo "Installed from the .deb. This file has rustle tell you about new versions instead of updating itself." > "$pkg/usr/lib/rustle/deb.txt"
+install -Dm755 "$bin" "$pkg/usr/lib/wormhole/wormhole"
+echo "Installed from the .deb. This file has wormhole tell you about new versions instead of updating itself." > "$pkg/usr/lib/wormhole/deb.txt"
 mkdir -p "$pkg/usr/bin"
-ln -s ../lib/rustle/rustle "$pkg/usr/bin/rustle"
-install -Dm644 "$root/linux/rustle.desktop" "$pkg/usr/share/applications/rustle.desktop"
-install -Dm644 "$root/assets/icon/icon.png" "$pkg/usr/share/icons/hicolor/256x256/apps/rustle.png"
-install -Dm644 "$root/LICENSE" "$pkg/usr/share/doc/rustle/copyright"
-chmod 644 "$pkg/usr/lib/rustle/deb.txt"
+ln -s ../lib/wormhole/wormhole "$pkg/usr/bin/wormhole"
+install -Dm644 "$root/linux/wormhole.desktop" "$pkg/usr/share/applications/wormhole.desktop"
+install -Dm644 "$root/assets/icon/icon.png" "$pkg/usr/share/icons/hicolor/256x256/apps/wormhole.png"
+install -Dm644 "$root/LICENSE" "$pkg/usr/share/doc/wormhole/copyright"
+chmod 644 "$pkg/usr/lib/wormhole/deb.txt"
 
 # The libraries it links, at the versions it was built against. The tray's
 # appindicator is loaded at run time, so it's added by hand. desktop-file-utils
-# builds the MIME cache that `rustle://` links are found through. Recognize song
+# builds the MIME cache that `wormhole://` links are found through. Recognize song
 # records with pulseaudio-utils' parec (no library linked: it's only recommended).
 mkdir -p "$work/debian"
-printf 'Source: rustle\n\nPackage: rustle\nArchitecture: any\n' > "$work/debian/control"
-shlibs=$(cd "$work" && dpkg-shlibdeps -O "$pkg/usr/lib/rustle/rustle" 2>/dev/null | sed -n 's/^shlibs:Depends=//p')
+printf 'Source: wormhole\n\nPackage: wormhole\nArchitecture: any\n' > "$work/debian/control"
+shlibs=$(cd "$work" && dpkg-shlibdeps -O "$pkg/usr/lib/wormhole/wormhole" 2>/dev/null | sed -n 's/^shlibs:Depends=//p')
 [ -n "$shlibs" ] || { echo "dpkg-shlibdeps found no libraries"; exit 1; }
 depends="$shlibs, libayatana-appindicator3-1 | libappindicator3-1, desktop-file-utils"
 
 mkdir -p "$pkg/DEBIAN"
 cat > "$pkg/DEBIAN/control" <<EOF
-Package: rustle
+Package: wormhole
 Version: $epoch$debver
 Architecture: $arch
-Maintainer: Rustle <82706397+Rustle@users.noreply.github.com>
+Maintainer: WormHole <82706397+WormHole@users.noreply.github.com>
 Installed-Size: $(du -sk "$pkg/usr" | cut -f1)
 Depends: $depends
 Recommends: pulseaudio-utils
 Section: sound
 Priority: optional
-Homepage: https://rustle.invalid
+Homepage: https://wormhole.invalid
 Description: Native YouTube Music client
  A fast, native YouTube Music client.
 EOF
 
 mkdir -p "$out"
-deb="$out/rustle_${debver}_$arch.deb"
+deb="$out/wormhole_${debver}_$arch.deb"
 dpkg-deb --build --root-owner-group "$pkg" "$deb"
 echo "Built $deb"

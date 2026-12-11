@@ -82,7 +82,7 @@ fn jwt_expiry(jwt: &str) -> Option<u64> {
     serde_json::from_slice::<serde_json::Value>(&payload).ok()?["exp"].as_u64()
 }
 
-/// The saved developer token, if it's still good. Rustle doesn't take one from anywhere:
+/// The saved developer token, if it's still good. WormHole doesn't take one from anywhere:
 /// it's a MusicKit token made in the listener's own Apple Developer account.
 fn token(data_dir: &Path) -> Option<String> {
     let token = String::from_utf8(crate::vault::get(TOKEN_NAME, data_dir)?).ok()?;

@@ -406,7 +406,7 @@ impl Rtsp {
         self.cseq += 1;
         // Apple TVs answer a sender that doesn't call itself "AirPlay/…" (or "iTunes/…") with 403.
         let mut req = format!(
-            "{method} {} RTSP/1.0\r\nCSeq: {}\r\nUser-Agent: AirPlay/665.13.1 (rustle/{})\r\nClient-Instance: {}\r\nDACP-ID: {}\r\nActive-Remote: {}\r\n",
+            "{method} {} RTSP/1.0\r\nCSeq: {}\r\nUser-Agent: AirPlay/665.13.1 (wormhole/{})\r\nClient-Instance: {}\r\nDACP-ID: {}\r\nActive-Remote: {}\r\n",
             uri.unwrap_or(&self.url),
             self.cseq,
             env!("CARGO_PKG_VERSION"),
@@ -1112,7 +1112,7 @@ mod tests {
     #[test]
     #[ignore]
     fn airplay_tone() {
-        let _ = env_logger::builder().is_test(true).filter_module("rustle::airplay", log::LevelFilter::Trace).try_init();
+        let _ = env_logger::builder().is_test(true).filter_module("wormhole::airplay", log::LevelFilter::Trace).try_init();
         let want = std::env::var("YTM_AIRPLAY").expect("YTM_AIRPLAY=<speaker name>");
         set_allowed(true);
         discover();

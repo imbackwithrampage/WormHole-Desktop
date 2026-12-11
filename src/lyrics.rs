@@ -398,7 +398,7 @@ impl Client {
                     .get(LRCLIB_SEARCH)
                     .query(&params)
                     // LRCLib asks clients to say who they are.
-                    .header(reqwest::header::USER_AGENT, concat!("rustle/", env!("CARGO_PKG_VERSION"), " (https://rustle.invalid)"))
+                    .header(reqwest::header::USER_AGENT, concat!("wormhole/", env!("CARGO_PKG_VERSION"), " (https://wormhole.invalid)"))
                     .timeout(Duration::from_secs(10))
                     .send()
                     .await?

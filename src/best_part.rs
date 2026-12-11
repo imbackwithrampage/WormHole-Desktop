@@ -1,6 +1,6 @@
-﻿//! "Best part": where a song's chorus first comes in, found from its time-synced lyrics (the
+//! "Best part": where a song's chorus first comes in, found from its time-synced lyrics (the
 //! most repeated lyric), so one tap can jump there. Pure: it takes the lines, not the audio.
-//! Rustle's own code for an idea BitChord has; it reads no network.
+//! WormHole's own code for an idea BitChord has; it reads no network.
 
 use crate::lyrics::{Line, Sync};
 

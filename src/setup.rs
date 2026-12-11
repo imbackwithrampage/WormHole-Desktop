@@ -1,6 +1,6 @@
-//! Rustle's own Windows installer: the program file installs itself.
+//! WormHole's own Windows installer: the program file installs itself.
 //!
-//! `Rustle-Setup-<version>.exe` is the app under another name. Run under that name (or
+//! `WormHole-Setup-<version>.exe` is the app under another name. Run under that name (or
 //! with `--setup`) it shows the installer window; the installed copy run with
 //! `--uninstall` removes itself. `--silent` does either without a window. The install is
 //! for the current user and needs no administrator rights. macOS and Linux package the
@@ -17,11 +17,11 @@ use windows::core::{HSTRING, Interface};
 
 use crate::theme::{self, icon};
 
-const NAME: &str = "Rustle";
-const EXE: &str = "rustle.exe";
+const NAME: &str = "WormHole";
+const EXE: &str = "wormhole.exe";
 /// Beside the installed exe: says this copy was installed (see `update::installed`).
 const MARKER: &str = "install.txt";
-const UNINSTALL_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Rustle";
+const UNINSTALL_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\WormHole";
 const DOCS: [(&str, &str); 3] = [("LICENSE", include_str!("../LICENSE")), ("README.md", include_str!("../README.md")), ("PRIVACY.md", include_str!("../PRIVACY.md"))];
 
 #[derive(Clone, Copy, PartialEq)]
@@ -110,11 +110,11 @@ fn install(desktop_shortcut: bool, progress: &dyn Fn(f32)) -> anyhow::Result<Pat
     progress(0.1);
     let same = std::fs::canonicalize(&source).ok().zip(std::fs::canonicalize(&target).ok()).is_some_and(|(a, b)| a == b);
     if !same {
-        let fresh = dir.join("rustle.new.exe");
+        let fresh = dir.join("wormhole.new.exe");
         std::fs::copy(&source, &fresh)?;
         progress(0.55);
         // A running copy can't be overwritten, but it can be moved aside.
-        let old = dir.join("rustle.old.exe");
+        let old = dir.join("wormhole.old.exe");
         let _ = std::fs::remove_file(&old);
         if target.exists() {
             std::fs::rename(&target, &old)?;
@@ -155,7 +155,7 @@ fn install(desktop_shortcut: bool, progress: &dyn Fn(f32)) -> anyhow::Result<Pat
 fn uninstall(progress: &dyn Fn(f32)) -> anyhow::Result<()> {
     let dir = install_dir()?;
     // Only ever the folder this installer made.
-    anyhow::ensure!(dir.join(MARKER).exists(), "Rustle isn't installed in {}", dir.display());
+    anyhow::ensure!(dir.join(MARKER).exists(), "WormHole isn't installed in {}", dir.display());
     let (start, desktop) = shortcuts();
     for link in [&start, &desktop].into_iter().flatten() {
         let _ = std::fs::remove_file(link);
@@ -164,9 +164,9 @@ fn uninstall(progress: &dyn Fn(f32)) -> anyhow::Result<()> {
         let _ = std::fs::remove_dir(folder);
     }
     progress(0.4);
-    for key in [UNINSTALL_KEY, r"Software\Classes\rustle"] {
+    for key in [UNINSTALL_KEY, r"Software\Classes\wormhole"] {
         // The link protocol only if it opens this copy.
-        if key.ends_with("rustle") && !protocol_is_ours(&dir) {
+        if key.ends_with("wormhole") && !protocol_is_ours(&dir) {
             continue;
         }
         // SAFETY: deletes one named key of this app's under the current user.
@@ -176,7 +176,7 @@ fn uninstall(progress: &dyn Fn(f32)) -> anyhow::Result<()> {
     for (name, _) in DOCS {
         let _ = std::fs::remove_file(dir.join(name));
     }
-    let _ = std::fs::remove_file(dir.join("rustle.old.exe"));
+    let _ = std::fs::remove_file(dir.join("wormhole.old.exe"));
     let _ = std::fs::remove_file(dir.join(MARKER));
     let exe = dir.join(EXE);
     if std::fs::remove_file(&exe).is_err() && exe.exists() {
@@ -202,7 +202,7 @@ fn protocol_is_ours(dir: &Path) -> bool {
     let mut len = (buf.len() * 2) as u32;
     // SAFETY: the buffer and its size in bytes.
     let read = unsafe {
-        RegGetValueW(HKEY_CURRENT_USER, &HSTRING::from(r"Software\Classes\rustle\shell\open\command"), None, RRF_RT_REG_SZ, None, Some(buf.as_mut_ptr().cast()), Some(&mut len))
+        RegGetValueW(HKEY_CURRENT_USER, &HSTRING::from(r"Software\Classes\wormhole\shell\open\command"), None, RRF_RT_REG_SZ, None, Some(buf.as_mut_ptr().cast()), Some(&mut len))
     };
     read.is_ok() && String::from_utf16_lossy(&buf).to_lowercase().contains(&dir.display().to_string().to_lowercase())
 }
@@ -236,7 +236,7 @@ const SIZE: [f32; 2] = [520.0, 600.0];
 fn window(mode: Mode) -> eframe::Result {
     let icon = crate::appicon::get(crate::appicon::CLASSIC).icon_data();
     let mut viewport = egui::ViewportBuilder::default()
-        .with_title(if mode == Mode::Install { "Install Rustle" } else { "Uninstall Rustle" })
+        .with_title(if mode == Mode::Install { "Install WormHole" } else { "Uninstall WormHole" })
         .with_inner_size(SIZE)
         .with_resizable(false)
         .with_maximize_button(false)
@@ -246,7 +246,7 @@ fn window(mode: Mode) -> eframe::Result {
     }
     let options = eframe::NativeOptions { viewport, centered: true, persist_window: false, multisampling: 0, depth_buffer: 0, stencil_buffer: 0, ..Default::default() };
     eframe::run_native(
-        "rustle-setup",
+        "wormhole-setup",
         options,
         Box::new(move |cc| {
             theme::install_style(&cc.egui_ctx);
@@ -387,7 +387,7 @@ impl eframe::App for Setup {
         let installing = self.mode == Mode::Install;
         match &self.page {
             Page::Ready => {
-                let title = if installing { "Rustle" } else { "Uninstall Rustle" };
+                let title = if installing { "WormHole" } else { "Uninstall WormHole" };
                 text(ui, screen.top() + 258.0, arrive(1), title, theme::bold(if installing { 44.0 } else { 32.0 }), ink);
                 let sub = if installing {
                     "Your music, in a fast native app."
@@ -428,15 +428,15 @@ impl eframe::App for Setup {
                 ui.painter().rect_filled(fill, 3.0, ACCENT);
             }
             Page::Done(exe) => {
-                let title = if installing { "Rustle is ready" } else { "Rustle was removed" };
+                let title = if installing { "WormHole is ready" } else { "WormHole was removed" };
                 text(ui, screen.top() + 268.0, arrive(1), title, theme::bold(30.0), ink);
                 let sub = if installing { "You'll find it in the Start menu." } else { "Thanks for listening." };
                 text(ui, screen.top() + 324.0, arrive(2), sub, theme::regular(15.0), dim);
-                if button(ui, action, if installing { "Open Rustle" } else { "Close" }, true) {
+                if button(ui, action, if installing { "Open WormHole" } else { "Close" }, true) {
                     if let Some(exe) = exe
                         && let Err(e) = std::process::Command::new(exe).spawn()
                     {
-                        self.page = Page::Failed(format!("Couldn't open Rustle: {e}"));
+                        self.page = Page::Failed(format!("Couldn't open WormHole: {e}"));
                     } else {
                         quit(&ctx);
                     }

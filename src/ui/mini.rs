@@ -111,7 +111,7 @@ mod shape {
     fn restore_msg() -> u32 {
         static MSG: OnceLock<u32> = OnceLock::new();
         // SAFETY: a constant, NUL-terminated name.
-        *MSG.get_or_init(|| unsafe { RegisterWindowMessageW(w!("rustle mini player restore")) })
+        *MSG.get_or_init(|| unsafe { RegisterWindowMessageW(w!("wormhole mini player restore")) })
     }
 
     pub fn init(hwnd: *mut std::ffi::c_void) {

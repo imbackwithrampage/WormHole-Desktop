@@ -21,13 +21,13 @@ cmd /c "cargo build --release --locked 2>&1"
 if ($LASTEXITCODE -ne 0) { throw "cargo build failed ($LASTEXITCODE)" }
 
 # The installer: the app's own installer window (src\setup.rs), LZMA2 compressed into
-# one self-extracting file by Inno Setup (installer\rustle.iss).
+# one self-extracting file by Inno Setup (installer\wormhole.iss).
 $iscc = @(
     "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe",
     "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
 ) | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 if (-not $iscc) { throw 'Inno Setup 6 (ISCC.exe) was not found.' }
 $target = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { Join-Path $root 'target' }
-& $iscc /Qp "/DAppVersion=$version" "/DBinDir=$target\release" installer\rustle.iss
+& $iscc /Qp "/DAppVersion=$version" "/DBinDir=$target\release" installer\wormhole.iss
 if ($LASTEXITCODE -ne 0) { throw "ISCC failed ($LASTEXITCODE)" }
-Get-Item "dist\Rustle-Setup-$version.exe"
+Get-Item "dist\WormHole-Setup-$version.exe"

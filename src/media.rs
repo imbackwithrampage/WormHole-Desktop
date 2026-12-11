@@ -101,7 +101,7 @@ impl Media {
         wake: impl Fn() + Send + Sync + 'static,
     ) -> Option<Self> {
         let wake: Arc<dyn Fn() + Send + Sync> = Arc::new(wake);
-        let config = PlatformConfig { display_name: "Rustle", dbus_name: "rustle", desktop_entry: Some("rustle"), hwnd };
+        let config = PlatformConfig { display_name: "WormHole", dbus_name: "wormhole", desktop_entry: Some("wormhole"), hwnd };
         let mut controls = MediaControls::new(config)
             .map_err(|e| log::warn!("media controls unavailable: {e:?}"))
             .ok()?;

@@ -16,7 +16,7 @@ const FILES: [&str; 5] = ["app.ron", "addons.json", "app_icon", "renderer", "sou
 
 #[derive(Serialize, Deserialize)]
 struct Backup {
-    rustle_backup: u32,
+    wormhole_backup: u32,
     files: BTreeMap<String, String>,
 }
 
@@ -38,7 +38,7 @@ pub fn save(data_dir: &Path, to: &Path) -> anyhow::Result<()> {
         }
     }
     anyhow::ensure!(files.contains_key("app.ron"), "there are no saved settings yet");
-    std::fs::write(to, serde_json::to_vec_pretty(&Backup { rustle_backup: VERSION, files })?)?;
+    std::fs::write(to, serde_json::to_vec_pretty(&Backup { wormhole_backup: VERSION, files })?)?;
     Ok(())
 }
 
@@ -49,8 +49,8 @@ fn staged(data_dir: &Path, name: &str) -> PathBuf {
 /// Check the file and lay its contents beside the real ones, for the next start.
 pub fn stage(from: &Path, data_dir: &Path) -> anyhow::Result<()> {
     anyhow::ensure!(std::fs::metadata(from)?.len() < 16 << 20, "the file is too large to be a settings backup");
-    let backup: Backup = serde_json::from_slice(&std::fs::read(from)?).map_err(|_| anyhow::anyhow!("this isn't a Rustle settings backup"))?;
-    anyhow::ensure!(backup.rustle_backup == VERSION && backup.files.contains_key("app.ron"), "this isn't a Rustle settings backup");
+    let backup: Backup = serde_json::from_slice(&std::fs::read(from)?).map_err(|_| anyhow::anyhow!("this isn't a WormHole settings backup"))?;
+    anyhow::ensure!(backup.wormhole_backup == VERSION && backup.files.contains_key("app.ron"), "this isn't a WormHole settings backup");
     for (name, text) in backup.files.iter().filter(|(n, _)| allowed(n)) {
         let path = staged(data_dir, name);
         if let Some(dir) = path.parent() {
@@ -83,7 +83,7 @@ mod tests {
 
     #[test]
     fn a_backup_restores_what_it_held_and_nothing_else() {
-        let root = std::env::temp_dir().join(format!("rustle-backup-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("wormhole-backup-{}", std::process::id()));
         let (a, b) = (root.join("a"), root.join("b"));
         std::fs::create_dir_all(a.join("addons")).unwrap();
         std::fs::create_dir_all(&b).unwrap();
@@ -100,7 +100,7 @@ mod tests {
         assert_eq!(std::fs::read_to_string(b.join("app.ron")).unwrap(), "settings");
         assert!(b.join("addons/mine.json").is_file() && !b.join("proxy").exists());
         assert!(!allowed("addons/../x.json") && !allowed("proxy") && !allowed("addons/x.exe"));
-        std::fs::write(&file, "{\"rustle_backup\":9,\"files\":{}}").unwrap();
+        std::fs::write(&file, "{\"wormhole_backup\":9,\"files\":{}}").unwrap();
         assert!(stage(&file, &b).is_err());
         let _ = std::fs::remove_dir_all(&root);
     }

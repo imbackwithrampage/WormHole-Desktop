@@ -1,5 +1,5 @@
-﻿//! Whether the connection Windows is using is metered (a mobile hotspot, a capped plan), so
-//! Rustle can ask for the smaller audio streams on it. Asked of Windows' own connection
+//! Whether the connection Windows is using is metered (a mobile hotspot, a capped plan), so
+//! WormHole can ask for the smaller audio streams on it. Asked of Windows' own connection
 //! cost; nothing is sent anywhere.
 
 /// True when Windows says the internet connection is metered: its cost is fixed (a data cap)

@@ -287,7 +287,7 @@ fn endpoint(source: &Source, password: &str, method: &str, extra: &[(&str, &str)
         .append_pair("t", &token)
         .append_pair("s", &salt)
         .append_pair("v", "1.16.1")
-        .append_pair("c", "rustle")
+        .append_pair("c", "wormhole")
         .append_pair("f", "json")
         .extend_pairs(extra);
     Ok(url)

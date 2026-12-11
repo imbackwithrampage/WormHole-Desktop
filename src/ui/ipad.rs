@@ -352,9 +352,9 @@ pub(super) fn player(app: &mut App, ui: &mut Ui, area: Rect, track: &Track, now:
     let shown = (1.0 - bleed).clamp(0.0, 1.0);
     // Opening or closing, the cover is drawn on its way from or to the bar instead.
     let away = super::nowplaying::in_flight(ui.ctx());
-    // Rustle's own motion: the cover stays sharp and still, and two soft fields of its
+    // WormHole's own motion: the cover stays sharp and still, and two soft fields of its
     // colour drift slowly behind it. They settle when paused, and stay put with Reduce
-    // motion. Not over a plain-colour theme (Rustle Black): there the colour is a muddy
+    // motion. Not over a plain-colour theme (WormHole Black): there the colour is a muddy
     // blot on the black.
     let fields = app.look().background.mode != crate::preset::BgMode::Solid;
     let k = theme::anim_bool_timed(ui.ctx(), "art-depth", fields && playing && theme::motion() > 0.0, 1.8).clamp(0.0, 1.0);

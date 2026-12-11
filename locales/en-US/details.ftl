@@ -10,7 +10,7 @@ nav-mood-genres = Moods & genres
 nav-your-mixes = Your mixes
 login-youtube = Sign in to YouTube Music
 login-cookie-steps-youtube =
-    Rustle has no web browser inside, so you sign in with your own.
+    WormHole has no web browser inside, so you sign in with your own.
     1. Open a private window and sign in at music.youtube.com.
     2. Press F12, choose Network, then reload the page.
     3. Click a request to music.youtube.com. Under Request Headers, copy the whole Cookie value.
